@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CRM Система</title>
+    <style>
+        :root { --bg: #0f172a; --sidebar: #1e293b; --accent: #6366f1; --text: #f8fafc; --card: #334155; }
+        body { margin: 0; display: flex; font-family: sans-serif; background: var(--bg); color: var(--text); }
+        .sidebar { width: 240px; height: 100vh; background: var(--sidebar); padding: 20px; }
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 30px; }
+        .menu-item { padding: 12px; cursor: pointer; border-radius: 6px; margin-bottom: 5px; }
+        .menu-item:hover, .menu-item.active { background: var(--accent); }
+        .main { flex: 1; padding: 30px; overflow-y: auto; }
+        .tab { display: none; }
+        .tab.active { display: block; }
+        .card { background: var(--card); padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        button { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        input, select { padding: 8px; border-radius: 5px; border: 1px solid #475569; background: #1e293b; color: white; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2 id="companyName">ИВАНОВ РЕМОНТ</h2>
+        <div class="menu-item active" onclick="showTab('leads', this)">📥 Заявки</div>
+        <div class="menu-item" onclick="showTab('clients', this)">👥 Клиенты</div>
+        <div class="menu-item" onclick="showTab('analytics', this)">📊 Аналитика</div>
+        <div class="menu-item" onclick="showTab('settings', this)">⚙️ Настройки</div>
+    </div>
+    <div class="main">
+        <div id="leads" class="tab active">
+            <h1>Входящие заявки</h1>
+            <button onclick="addLead()">+ Добавить заявку</button>
+            <div id="leadsList" style="margin-top: 20px;"></div>
+        </div>
+        <div id="clients" class="tab"><h1>Клиенты</h1><p>Список ваших клиентов будет здесь.</p></div>
+        <div id="analytics" class="tab"><h1>Аналитика</h1><p id="statText">Загрузка данных...</p></div>
+        <div id="settings" class="tab">
+            <h1>Настройки</h1>
+            <label>Название компании:</label><br>
+            <input type="text" id="companyInput" placeholder="Введите название...">
+            <button onclick="saveSettings()">Сохранить</button>
+        </div>
+    </div>
+    <script>
+        let leads = JSON.parse(localStorage.getItem('leads')) || [{id:1, name:'Иван', status:'Новая', budget: 50000}];
+        function showTab(id, el) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            el.classList.add('active');
+            if(id === 'analytics') updateStats();
+        }
+        function updateStats() {
+            document.getElementById('statText').innerText = `Всего заявок: ${leads.length}. Общий бюджет: ${leads.reduce((a,b)=>a+b.budget, 0)} ₽`;
+        }
+        function renderLeads() {
+            const list = document.getElementById('leadsList');
+            list.innerHTML = leads.map(l => `
+                <div class="card">
+                    <h3>${l.name}</h3>
+                    <p>Статус: ${l.status} | Бюджет: ${l.budget} ₽</p>
+                    <button onclick="changeStatus(${l.id})">Сменить статус</button>
+                </div>`).join('');
+            localStorage.setItem('leads', JSON.stringify(leads));
+        }
+        function addLead() {
+            const name = prompt("Имя клиента:");
+            if(name) { leads.push({id: Date.now(), name, status: 'Новая', budget: 10000}); renderLeads(); }
+        }
+        function changeStatus(id) {
+            const l = leads.find(x => x.id === id);
+            l.status = l.status === 'Новая' ? 'Завершено' : 'Новая';
+            renderLeads();
+        }
+        function saveSettings() {
+            const name = document.getElementById('companyInput').value;
+            if(name) { document.getElementById('companyName').innerText = name; localStorage.setItem('companyName', name); alert('Сохранено!'); }
+        }
+        window.onload = () => {
+            document.getElementById('companyName').innerText = localStorage.getItem('companyName') || 'ИВАНОВ РЕМОНТ';
+            renderLeads();
+        }
+    </script>
+</body>
+</html>
