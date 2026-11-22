@@ -57,15 +57,30 @@
             const list = document.getElementById('leadsList');
             list.innerHTML = leads.map(l => `
                 <div class="card">
-                    <h3>${l.name}</h3>
-                    <p>Статус: ${l.status} | Бюджет: ${l.budget} ₽</p>
+                    <h3>${l.name || 'Без имени'}</h3>
+                    <p>📞 ${l.phone || '—'}</p>
+                    <p>🔧 ${l.type || '—'}</p>
+                    <p>📅 ${l.date || ''}</p>
+                    <p>Статус: ${l.status} ${l.budget ? '| Бюджет: ' + l.budget + ' ₽' : ''}</p>
                     <button onclick="changeStatus(${l.id})">Сменить статус</button>
+                    <button style="background:#ef4444; margin-left:8px;" onclick="deleteLead(${l.id})">Удалить</button>
                 </div>`).join('');
             localStorage.setItem('leads', JSON.stringify(leads));
         }
+        function deleteLead(id) {
+            if(confirm('Удалить заявку?')) {
+                leads = leads.filter(x => x.id !== id);
+                renderLeads();
+            }
+        }
         function addLead() {
             const name = prompt("Имя клиента:");
-            if(name) { leads.push({id: Date.now(), name, status: 'Новая', budget: 10000}); renderLeads(); }
+            if(!name) return;
+            const phone = prompt("Телефон клиента:");
+            const type = prompt("Тип работ (например: Сантехника):");
+            const budget = prompt("Бюджет в рублях (можно пропустить):");
+            leads.push({id: Date.now(), name, phone: phone || '—', type: type || '—', status: 'Новая', budget: budget ? Number(budget) : '', date: new Date().toLocaleDateString()});
+            renderLeads();
         }
         function changeStatus(id) {
             const l = leads.find(x => x.id === id);
