@@ -3,88 +3,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бородайс | Барбершоп в Тольятти</title>
+<title>Бородайс | Мужская парикмахерская в Тольятти</title>
 <style>
-
-:root { --bg:#191210; --card:#241813; --accent:#d2691e; --accent2:#e8823a; --text:#f7f1ea; --muted:#b59d8c; --border:#38251c; }
-* { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-.wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
-header { text-align:center; padding:80px 20px 60px; background:radial-gradient(circle at top,#2a1a10,#191210); border-bottom:4px solid var(--accent); }
-.logo { font-family:Georgia, serif; font-size:2.8rem; letter-spacing:3px; color:var(--accent); }
-.tagline { color:var(--muted); margin-top:10px; font-size:1.05rem; }
-.btn { display:inline-block; margin-top:30px; padding:16px 40px; background:var(--accent); color:#191210; font-weight:700; text-transform:uppercase; letter-spacing:2px; border:none; border-radius:14px; cursor:pointer; font-size:1rem; text-decoration:none; }
-.btn:hover { background:var(--accent2); }
-h2 { text-align:center; font-family:Georgia, serif; font-size:1.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin:60px 0 30px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
-.price-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; text-align:center;  }
-.price-card h3 { font-size:1.05rem; margin-bottom:8px; }
-.price-card .sum { font-size:1.5rem; font-weight:800; color:var(--accent); }
-.masters { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
-.master { background:var(--card); border-radius:14px; padding:24px; text-align:center; border:1px solid var(--border); }
-.avatar { width:80px; height:80px; border-radius:50%; background:var(--border); margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:2rem; }
-#booking { background:var(--card); border:1px solid var(--border); border-radius:14px; max-width:480px; margin:0 auto; padding:30px; }
-#booking label { display:block; margin:12px 0 6px; color:var(--muted); font-size:.9rem; }
-#booking input, #booking select { width:100%; padding:12px; border-radius:14px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
-#booking button { width:100%; margin-top:20px; }
-.info { background:var(--card); border-radius:14px; padding:24px; margin:20px 0; display:grid; grid-template-columns:1fr 1fr; gap:16px; border:1px solid var(--border); }
-footer { text-align:center; padding:40px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--border); margin-top:60px; }
-@media(max-width:600px){ .info{grid-template-columns:1fr;} .logo{font-size:2rem;} }
-
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap');
+:root{--bg:#17100b;--card:#221710;--accent:#e08a3c;--accent2:#f2a860;--text:#f8f1e8;--muted:#b39d8a;--border:#3a291c;--gold:#f0c24b;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#17100b 40%,#2a1c10 100%)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(224,138,60,.15) 0%,transparent 40%),radial-gradient(circle at 80% 70%,rgba(240,194,75,.08) 0%,transparent 40%);animation:pulseBg 8s ease-in-out infinite alternate}
+@keyframes pulseBg{from{opacity:.6}to{opacity:1}}
+.hero-content{position:relative;z-index:2;animation:fadeUp 1s ease-out}
+.badge{display:inline-block;padding:8px 24px;border:1px solid var(--accent);border-radius:30px;color:var(--accent);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:30px;animation:fadeUp 1s .2s ease-out both}
+h1.logo{font-size:clamp(3rem,10vw,7rem);font-weight:900;letter-spacing:8px;color:#fff;line-height:1;animation:fadeUp 1s .4s ease-out both}
+h1 .accent{color:var(--accent);text-shadow:0 0 30px rgba(224,138,60,.6)}
+.tagline{font-size:1.2rem;color:var(--muted);margin:24px auto 0;max-width:560px;animation:fadeUp 1s .6s ease-out both}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:50px;flex-wrap:wrap;animation:fadeUp 1s .8s ease-out both}
+.stat{text-align:center}
+.stat-num{font-size:2.2rem;font-weight:800;color:var(--gold)}
+.stat-label{font-size:.85rem;color:var(--muted);letter-spacing:1px}
+.cta{margin-top:50px;animation:fadeUp 1s 1s ease-out both}
+.btn{display:inline-block;padding:18px 48px;background:linear-gradient(135deg,var(--accent),#b45f1a);color:#17100b;font-weight:800;text-transform:uppercase;letter-spacing:2px;border:none;border-radius:50px;cursor:pointer;font-size:1rem;text-decoration:none;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;font-family:inherit}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(224,138,60,.4)}
+.btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .5s}
+.btn:hover::after{left:100%}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:1.5rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,12px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.46,.46,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+section{padding:90px 0}
+h2.section-title{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#fff;margin-bottom:16px}
+h2 .accent{color:var(--accent)}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:60px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 28px;text-align:center;position:relative;transition:transform .4s,box-shadow .4s,border-color .4s;overflow:hidden}
+.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transition:transform .4s}
+.price-card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(224,138,60,.2);border-color:var(--accent)}
+.price-card:hover::before{transform:scaleX(1)}
+.price-icon{font-size:2.5rem;margin-bottom:16px}
+.price-card h3{font-size:1.15rem;margin-bottom:10px;font-weight:600}
+.price-card .sum{font-size:1.9rem;font-weight:900;color:var(--accent)}
+.price-card .hint{font-size:.8rem;color:var(--muted);margin-top:8px}
+.price-card.popular{border-color:var(--gold)}
+.popular-badge{position:absolute;top:16px;right:-32px;background:var(--gold);color:#17100b;font-size:.7rem;font-weight:800;padding:4px 40px;transform:rotate(45deg);letter-spacing:1px}
+.masters{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.master{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px;text-align:center;transition:transform .4s,border-color .4s}
+.master:hover{transform:translateY(-8px);border-color:var(--accent)}
+.avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--accent),#8a4a12);box-shadow:0 8px 30px rgba(224,138,60,.2)}
+.master h3{font-size:1.3rem;font-weight:700;margin-bottom:4px}
+.master .role{color:var(--accent);font-size:.9rem;margin-bottom:12px}
+.master .exp{color:var(--muted);font-size:.88rem}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.feature{display:flex;gap:16px;align-items:flex-start;background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--border);transition:border-color .3s}
+.feature:hover{border-color:var(--accent)}
+.feature .icon{font-size:1.8rem}
+.feature b{display:block;margin-bottom:4px}
+.feature p{color:var(--muted);font-size:.9rem}
+#booking{background:linear-gradient(135deg,var(--card),#1d1208);border:1px solid var(--accent);border-radius:28px;max-width:520px;margin:0 auto;padding:44px;box-shadow:0 20px 60px rgba(224,138,60,.2)}
+#booking h3{text-align:center;font-size:1.5rem;margin-bottom:8px}
+#booking .sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:28px}
+#booking label{display:block;margin:16px 0 8px;color:var(--accent);font-size:.85rem;font-weight:600;letter-spacing:1px}
+#booking input,#booking select{width:100%;padding:15px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;transition:border-color .3s,box-shadow .3s;font-family:inherit}
+#booking input:focus,#booking select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(224,138,60,.15)}
+#booking .btn{width:100%;margin-top:28px;animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 {PULSE_COLOR}}50%{box-shadow:0 0 0 14px transparent}}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review{background:var(--card);border-radius:18px;padding:28px;border:1px solid var(--border)}
+.review .stars{color:var(--gold);margin-bottom:12px;letter-spacing:2px}
+.review p{color:var(--text);font-size:.95rem;font-style:italic}
+.review .author{margin-top:14px;color:var(--muted);font-size:.85rem}
+.info{background:var(--card);border-radius:20px;padding:36px;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border:1px solid var(--border)}
+.info b{color:var(--accent);display:block;margin-bottom:6px;font-size:.9rem;text-transform:uppercase;letter-spacing:1px}
+footer{text-align:center;padding:44px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);margin-top:40px}
+footer .accent{color:var(--accent)}
+@media(max-width:600px){.hero{min-height:90vh}h1.logo{letter-spacing:4px}.hero-stats{gap:24px}.stat-num{font-size:1.6rem}section{padding:60px 0}#booking{padding:30px}}
 </style>
 </head>
 <body>
-<header><div class="logo">Бородайс</div><div class="tagline">Мужская парикмахерская · Тольятти</div><a class="btn" href="#booking">Записаться онлайн</a></header>
+<header class="hero">
+  <div class="hero-content">
+    <div class="badge">Мужская парикмахерская · Тольятти</div>
+    <h1 class="logo">БОРОДА<span class="accent">ЙС</span></h1>
+    <p class="tagline">Салют бороде! Оформление, уход, стайлинг. Бородачей здесь понимают.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">лет опыта</div></div>
+      <div class="stat"><div class="stat-num" data-count="2500">0</div><div class="stat-label">довольных клиентов</div></div>
+      <div class="stat"><div class="stat-num" data-count="4.9">0</div><div class="stat-label">рейтинг на 2ГИС</div></div>
+    </div>
+    <div class="cta"><a class="btn" href="#booking">Записаться онлайн</a></div>
+  </div>
+  <div class="scroll-hint">▾</div>
+</header>
 <div class="wrap">
-    <p style="color:var(--muted); max-width:640px; margin:40px auto 0; text-align:center;">Салют бороде! Оформление, уход, стайлинг. Бородачей здесь понимают.</p>
-    <h2>Прайс</h2>
-    <div class="grid">
-        <div class="price-card"><h3>Мужская стрижка</h3><div class="sum">1 000 ₽</div></div>
-        <div class="price-card"><h3>Фейд</h3><div class="sum">1 200 ₽</div></div>
-        <div class="price-card"><h3>Борода</h3><div class="sum">950 ₽</div></div>
-        <div class="price-card"><h3>Комплекс</h3><div class="sum">1 750 ₽</div></div>
-    </div>
-    <h2>Мастера</h2>
-    <div class="masters">
-        <div class="master"><div class="avatar">✂️</div><h3>Олег</h3><p style="color:var(--muted)">Топ-барбер</p></div>
-        <div class="master"><div class="avatar">💈</div><h3>Сергей</h3><p style="color:var(--muted)">Барбер, фейды</p></div>
-    </div>
-    <h2>Запись онлайн</h2>
-    <div id="booking">
-        <label>Ваше имя</label>
-        <input type="text" id="name" placeholder="Иван">
-        <label>Телефон</label>
-        <input type="tel" id="phone" placeholder="+7 (999) 000-00-00">
-        <label>Услуга</label>
-        <select id="service">
-            <option>Мужская стрижка — 1 000 ₽</option>
-            <option>Фейд — 1 200 ₽</option>
-            <option>Борода — 950 ₽</option>
-            <option>Комплекс — 1 750 ₽</option>
-        </select>
-        <label>Мастер (по желанию)</label><select id="master"><option>Любой</option><option>Олег</option><option>Сергей</option></select>
-        <button class="btn" onclick="submitLead()">Записаться</button>
-    </div>
-    <h2>Контакты</h2>
-    <div class="info">
-        <div><b>Адрес:</b><br>Тольятти, пр-т Степана Разина, 23а</div>
-        <div><b>Телефон:</b><br>+7 848 239 59 59</div>
-        <div><b>Часы работы:</b><br>Пн–Вс: 10:00 – 21:00</div>
-        <div><b>Мы здесь:</b><br>2ГИС · VK · Telegram</div>
-    </div>
+<section id="services">
+  <h2 class="section-title reveal">Услуги <span class="accent">и цены</span></h2>
+  <p class="section-sub reveal">Честные цены без скрытых доплат</p>
+  <div class="grid">
+    <div class="price-card reveal"><div class="price-icon">✂️</div><h3>Мужская стрижка</h3><div class="sum">1 000 ₽</div><div class="hint">с мытьём головы и укладкой</div></div>
+    <div class="price-card popular reveal"><div class="popular-badge">ХИТ</div><div class="price-icon">⚡</div><h3>Фейд</h3><div class="sum">1 200 ₽</div><div class="hint">машинная стрижка с плавным переходом</div></div>
+    <div class="price-card reveal"><div class="price-icon">🧔</div><h3>Борода</h3><div class="sum">950 ₽</div><div class="hint">оформление и уход</div></div>
+    <div class="price-card reveal"><div class="price-icon">👑</div><h3>Комплекс</h3><div class="sum">1 750 ₽</div><div class="hint">стрижка + борода, выгодно</div></div>
+  </div>
+</section>
+<section id="masters">
+  <h2 class="section-title reveal">Наши <span class="accent">мастера</span></h2>
+  <p class="section-sub reveal">Барберы, которые любят своё дело</p>
+  <div class="masters">
+    <div class="master reveal"><div class="avatar">✂️</div><h3>Олег</h3><div class="role">Топ-барбер</div><p class="exp">Стаж 7 лет. Специализация: фейды и классика.</p></div>
+    <div class="master reveal"><div class="avatar">💈</div><h3>Сергей</h3><div class="role">Барбер</div><p class="exp">Стаж 5 лет. Специализация: бороды и современный стиль.</p></div>
+  </div>
+</section>
+<section id="why">
+  <h2 class="section-title reveal">Почему <span class="accent">мы</span></h2>
+  <p class="section-sub reveal">Причины выбрать «Бородайс»</p>
+  <div class="features">
+    <div class="feature reveal"><div class="icon">⚡</div><div><b>Быстро</b><p>Стрижка за 40 минут без потери качества</p></div></div>
+    <div class="feature reveal"><div class="icon">🎯</div><div><b>Точно</b><p>Слушаем вас и делаем именно то, что вы хотите</p></div></div>
+    <div class="feature reveal"><div class="icon">☕</div><div><b>Комфорт</b><p>Кофе, музыка и атмосфера мужского клуба</p></div></div>
+    <div class="feature reveal"><div class="icon">📱</div><div><b>Онлайн-запись</b><p>Запишитесь на сайте за 20 секунд, без звонков</p></div></div>
+  </div>
+</section>
+<section id="reviews">
+  <h2 class="section-title reveal">Отзывы <span class="accent">клиентов</span></h2>
+  <p class="section-sub reveal">Что говорят о нас</p>
+  <div class="reviews">
+    <div class="review reveal"><div class="stars">★★★★★</div><p>«Лучший фейд в Тольятти, делаю только здесь»</p><div class="author">— Дмитрий</div></div>
+    <div class="review reveal"><div class="stars">★★★★★</div><p>«Атмосфера супер, мастера профи. Рекомендую»</p><div class="author">— Алексей</div></div>
+    <div class="review reveal"><div class="stars">★★★★★</div><p>«Всегда всё чётко и по времени. Так держать!»</p><div class="author">— Артём</div></div>
+  </div>
+</section>
+<section id="booking-section">
+  <h2 class="section-title reveal">Запись <span class="accent">онлайн</span></h2>
+  <p class="section-sub reveal">Заполните форму — перезвоним для подтверждения</p>
+  <div id="booking" class="reveal">
+    <h3>Оставить заявку</h3>
+    <div class="sub">Это займёт не больше минуты</div>
+    <label>Ваше имя</label>
+    <input type="text" id="name" placeholder="Иван">
+    <label>Телефон</label>
+    <input type="tel" id="phone" placeholder="+7 (999) 000-00-00">
+    <label>Услуга</label>
+    <select id="service">
+      <option>Мужская стрижка — 1 000 ₽</option>
+      <option>Фейд — 1 200 ₽</option>
+      <option>Борода — 950 ₽</option>
+      <option>Комплекс — 1 750 ₽</option>
+    </select>
+    <label>Мастер (по желанию)</label>
+    <select id="master">
+      <option>Любой свободный</option>
+      <option>Олег</option>
+      <option>Сергей</option>
+    </select>
+    <button class="btn" onclick="submitLead()">Записаться</button>
+  </div>
+</section>
+<section id="contacts">
+  <h2 class="section-title reveal">Контакты</h2>
+  <div class="info reveal">
+    <div><b>Адрес</b>Тольятти, пр-т Степана Разина, 23а</div>
+    <div><b>Телефон</b>+7 848 239 59 59</div>
+    <div><b>Часы работы</b>Пн–Вс: 10:00 – 21:00</div>
+    <div><b>Мы здесь</b>2ГИС · VK · Telegram</div>
+  </div>
+</section>
 </div>
-<footer>© 2026 Бородайс · Тольятти</footer>
+<footer>© 2026 Барбершоп <span class="accent">Бородайс</span> · Тольятти</footer>
 <script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting || e.target.done) return;
+    e.target.done = true;
+    const target = parseFloat(e.target.dataset.count);
+    const isFloat = target % 1 !== 0;
+    let cur = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      cur += step;
+      if(cur >= target){ cur = target; clearInterval(timer); }
+      e.target.textContent = isFloat ? cur.toFixed(1) : Math.floor(cur).toLocaleString('ru-RU');
+    }, 20);
+  });
+}, {threshold:0.5});
+document.querySelectorAll('.stat-num').forEach(el => counterObserver.observe(el));
 function submitLead() {
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const service = document.getElementById('service').value;
-    if(!name || !phone) return alert('Заполните имя и телефон');
-    let leads = JSON.parse(localStorage.getItem('leads') || '[]');
-    leads.push({ id:Date.now(), name, phone, type:service, status:'Новая', date:new Date().toLocaleString() });
-    localStorage.setItem('leads', JSON.stringify(leads));
-    alert('Спасибо! Мы перезвоним для подтверждения записи.');
-    document.getElementById('name').value=''; document.getElementById('phone').value='';
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const service = document.getElementById('service').value;
+  const master = document.getElementById('master').value;
+  if(!name || !phone) return alert('Заполните имя и телефон');
+  let leads = JSON.parse(localStorage.getItem('leads') || '[]');
+  leads.push({ id:Date.now(), name, phone, type:service+(master!=='Любой свободный'?' (мастер: '+master+')':''), status:'Новая', date:new Date().toLocaleString() });
+  localStorage.setItem('leads', JSON.stringify(leads));
+  alert('Спасибо, '+name+'! Мы перезвоним для подтверждения записи.');
+  document.getElementById('name').value=''; document.getElementById('phone').value='';
 }
 </script>
 </body>
