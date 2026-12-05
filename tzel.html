@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Цель | Барбершоп в Тольятти</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
+:root{--bg:#121214;--accent:#9b59b6;--accent2:#bb7fce;--text:#f2eff5;--muted:#9d94a5;--card:#1c1c20;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+
+/* HERO: мишень из концентрических колец слева, текст справа */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden}
+.target{position:relative;width:min(90vw,560px);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;inset:0;border:1px solid rgba(155,89,182,.25);border-radius:50%;animation:spin 30s linear infinite}
+.ring:nth-child(2){inset:12%;border-color:rgba(155,89,182,.4);animation-duration:24s;animation-direction:reverse}
+.ring:nth-child(3){inset:24%;border-color:rgba(155,89,182,.55);animation-duration:18s}
+.ring:nth-child(4){inset:36%;border-color:rgba(155,89,182,.7);animation-duration:14s;animation-direction:reverse}
+.core{position:absolute;inset:46%;background:var(--accent);border-radius:50%;box-shadow:0 0 60px rgba(155,89,182,.8);animation:corePulse 3s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes corePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.hero-text{padding:60px 8vw 60px 20px;position:relative;z-index:2}
+.kicker{color:var(--accent);font-size:.85rem;letter-spacing:4px;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:800;line-height:1.1;margin:16px 0 20px}
+h1 em{font-style:normal;color:var(--accent);position:relative}
+.lead{color:var(--muted);font-size:1.08rem;max-width:440px;margin-bottom:36px}
+.btn{display:inline-block;padding:16px 44px;background:var(--accent);color:#fff;font-weight:800;font-size:1rem;
+border:none;border-radius:4px;cursor:pointer;text-decoration:none;transition:all .3s;position:relative;font-family:inherit}
+.btn:hover{background:var(--accent2);box-shadow:0 10px 30px rgba(155,89,182,.4)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:90px 0;border-top:1px solid rgba(155,89,182,.12)}
+.kicker-sm{color:var(--accent);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;margin-bottom:48px}
+
+/* Прайс: крупные цифры в сетке 2x2 */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(155,89,182,.2)}
+.price-cell{background:var(--bg);padding:44px 36px;transition:background .3s;position:relative}
+.price-cell:hover{background:var(--card)}
+.price-cell .idx{position:absolute;top:24px;right:28px;font-size:.8rem;color:var(--accent);opacity:.6;font-weight:600}
+.price-cell .sum{font-size:2.6rem;font-weight:800;color:var(--accent);line-height:1}
+.price-cell .name{margin-top:10px;font-weight:600}
+.price-cell .hint{color:var(--muted);font-size:.85rem;margin-top:4px}
+
+/* Мастера: строгие горизонтальные строки */
+.master-row{display:flex;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid rgba(155,89,182,.15);transition:padding-left .3s}
+.master-row:hover{padding-left:16px}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#6c3483);
+display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
+.master-row h3{font-size:1.2rem;font-weight:700}
+.master-row p{color:var(--muted);font-size:.9rem}
+
+/* Форма: по центру, минимал */
+#booking{max-width:460px;margin:0 auto;background:var(--card);padding:44px;border-radius:8px}
+#booking label{display:block;margin:16px 0 8px;color:var(--muted);font-size:.85rem}
+#booking input,#booking select{width:100%;padding:14px;border:1px solid rgba(155,89,182,.3);background:var(--bg);
+color:var(--text);border-radius:4px;font-size:1rem;font-family:inherit;transition:border .3s}
+#booking input:focus,#booking select:focus{outline:none;border-color:var(--accent)}
+#booking .btn{width:100%;margin-top:26px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:30px}
+.info b{color:var(--accent);display:block;margin-bottom:6px;font-size:.85rem;text-transform:uppercase;letter-spacing:2px}
+footer{padding:44px;text-align:center;color:var(--muted);font-size:.9rem;margin-top:40px}
+.reveal{opacity:0;transform:translateY(30px);transition:all .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.target{margin-top:40px}.hero-text{padding:20px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="target">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <div class="core"></div>
+  </div>
+  <div class="hero-text">
+    <div class="kicker">Барбершоп · Тольятти · б-р Ленина, 23</div>
+    <h1>Одна <em>цель</em> — идеальная стрижка</h1>
+    <p class="lead">Без компромиссов, без «почти получилось». Каждый выход из кресла — точное попадание.</p>
+    <a class="btn" href="#booking">Попасть в цель — записаться</a>
+  </div>
+</header>
+<div class="wrap">
+<section id="price">
+  <div class="kicker-sm reveal">Прайс</div>
+  <h2 class="reveal">Точные цены, никакого «зависит от длины»</h2>
+  <div class="price-grid reveal">
+    <div class="price-cell"><div class="idx">01</div><div class="sum">1 000 ₽</div><div class="name">Мужская стрижка</div><div class="hint">с мытьём и укладкой</div></div>
+    <div class="price-cell"><div class="idx">02</div><div class="sum">1 200 ₽</div><div class="name">Фейд</div><div class="hint">машинная, с плавным переходом</div></div>
+    <div class="price-cell"><div class="idx">03</div><div class="sum">800 ₽</div><div class="name">Борода</div><div class="hint">оформление и уход</div></div>
+    <div class="price-cell"><div class="idx">04</div><div class="sum">1 600 ₽</div><div class="name">Комплекс</div><div class="hint">стрижка + борода</div></div>
+  </div>
+</section>
+<section id="masters">
+  <div class="kicker-sm reveal">Команда</div>
+  <h2 class="reveal">Кто попадает в цель за вас</h2>
+  <div class="master-row reveal"><div class="avatar">✂️</div><div><h3>Илья</h3><p>Топ-барбер, стаж 6 лет. Специализация: фейды.</p></div></div>
+  <div class="master-row reveal"><div class="avatar">💈</div><div><h3>Гриша</h3><p>Барбер, стаж 4 года. Специализация: бороды.</p></div></div>
+</section>
+<section id="booking-sec">
+  <div class="kicker-sm reveal">Запись</div>
+  <h2 class="reveal">Прямое попадание в ваше время</h2>
+  <div id="booking" class="reveal">
+    <label>Ваше имя</label>
+    <input type="text" id="name" placeholder="Иван">
+    <label>Телефон</label>
+    <input type="tel" id="phone" placeholder="+7 (999) 000-00-00">
+    <label>Услуга</label>
+    <select id="service">
+      <option>Мужская стрижка — 1 000 ₽</option>
+      <option>Фейд — 1 200 ₽</option>
+      <option>Борода — 800 ₽</option>
+      <option>Комплекс — 1 600 ₽</option>
+    </select>
+    <label>Мастер</label>
+    <select id="master">
+      <option>Любой свободный</option>
+      <option>Илья</option>
+      <option>Гриша</option>
+    </select>
+    <button class="btn" onclick="submitLead()">Записаться</button>
+  </div>
+  <div class="info reveal">
+    <div><b>Адрес</b>Тольятти, б-р Ленина, 23</div>
+    <div><b>Телефон</b>+7 987 456 98 81</div>
+    <div><b>Часы</b>Пн–Вс: 10:00 – 21:00</div>
+    <div><b>Мы здесь</b>2ГИС · VK · Telegram</div>
+  </div>
+</section>
+</div>
+<footer>© 2026 Барбершоп «Цель» · Тольятти · Попадаем каждый раз</footer>
+<script>
+const observer = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+function submitLead() {
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const service = document.getElementById('service').value;
+  const master = document.getElementById('master').value;
+  if(!name || !phone) return alert('Заполните имя и телефон');
+  let leads = JSON.parse(localStorage.getItem('leads') || '[]');
+  leads.push({ id:Date.now(), name, phone, type:service+(master!=='Любой свободный'?' (мастер: '+master+')':''), status:'Новая', date:new Date().toLocaleString() });
+  localStorage.setItem('leads', JSON.stringify(leads));
+  alert('В цель! Спасибо, '+name+'. Перезвоним для подтверждения.');
+  document.getElementById('name').value=''; document.getElementById('phone').value='';
+}
+</script>
+</body>
+</html>

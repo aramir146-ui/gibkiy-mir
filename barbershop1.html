@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Барбершоп №1 | Тольятти</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap');
+:root{--bg:#101820;--card:#182430;--accent:#f39c12;--gold:#f7c948;--text:#f4f4f4;--muted:#a3aeb8;--border:#243140;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Roboto Condensed',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+h1,h2,h3,.btn{font-family:'Oswald',sans-serif}
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(105deg,var(--bg) 55%,#16202a 55%)}
+.big-one{position:absolute;right:-4%;top:50%;transform:translateY(-50%);font-family:'Oswald';font-size:clamp(18rem,45vw,40rem);font-weight:700;color:transparent;-webkit-text-stroke:3px rgba(243,156,18,.25);line-height:1;user-select:none;z-index:1}
+.hero-inner{position:relative;z-index:2;padding:40px 20px 40px 8vw;max-width:720px}
+.ribbon{display:inline-block;background:var(--accent);color:#101820;font-weight:700;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;padding:6px 20px;transform:rotate(-2deg);margin-bottom:24px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.5rem);font-weight:700;text-transform:uppercase;line-height:1.05}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{color:var(--muted);font-size:1.1rem;margin:20px 0 32px;max-width:480px}
+.btn{display:inline-block;padding:16px 44px;background:var(--accent);color:#101820;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:1rem;text-decoration:none;border:none;cursor:pointer;transition:all .3s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font-family:'Oswald'}
+.btn:hover{background:var(--gold);transform:translateX(4px)}
+.marquee{background:var(--accent);overflow:hidden;white-space:nowrap;padding:12px 0;transform:rotate(-1deg) scale(1.02);margin:20px 0}
+.marquee-inner{display:inline-block;animation:scroll 22s linear infinite;font-family:'Oswald';font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#101820}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.sec-head{display:flex;align-items:center;gap:20px;margin-bottom:44px}
+.sec-head .num{font-family:'Oswald';font-size:4rem;font-weight:700;color:transparent;-webkit-text-stroke:2px var(--accent);line-height:1}
+.sec-head h2{font-size:2rem;text-transform:uppercase;letter-spacing:2px}
+.sec-head .line{flex:1;height:2px;background:var(--border)}
+.price-list{border-top:2px solid var(--accent)}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;padding:22px 8px;border-bottom:1px solid var(--border);transition:background .3s,padding-left .3s}
+.price-row:hover{background:var(--card);padding-left:20px}
+.price-row .name{font-family:'Oswald';font-size:1.25rem;text-transform:uppercase;letter-spacing:1px}
+.price-row .dots{flex:1;border-bottom:2px dotted var(--border);margin:0 16px;align-self:center}
+.price-row .sum{font-family:'Oswald';font-size:1.5rem;font-weight:700;color:var(--accent)}
+.price-row .hit{background:var(--accent);color:#101820;font-size:.7rem;font-weight:700;padding:3px 10px;margin-left:12px;text-transform:uppercase;vertical-align:middle}
+.masters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+.master{background:#f4f0ea;color:#111;padding:14px 14px 22px;transform:rotate(-2deg);transition:transform .35s;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.master:nth-child(2){transform:rotate(2deg)}
+.master:hover{transform:rotate(0) scale(1.04);z-index:2;position:relative}
+.master .photo{height:190px;background:linear-gradient(135deg,var(--accent),#b9770e);display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:14px}
+.master h3{font-size:1.3rem;text-transform:uppercase;letter-spacing:1px}
+.master p{color:#666;font-size:.9rem}
+#booking{background:var(--card);border-left:6px solid var(--accent);max-width:520px;margin:0 auto;padding:40px}
+#booking label{display:block;margin:14px 0 6px;color:var(--accent);font-size:.85rem;text-transform:uppercase;letter-spacing:2px;font-family:'Oswald'}
+#booking input,#booking select{width:100%;padding:14px;border:none;background:var(--bg);color:var(--text);font-size:1rem;font-family:inherit}
+#booking input:focus,#booking select:focus{outline:2px solid var(--accent)}
+#booking .btn{width:100%;margin-top:26px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:20px 0}
+.info b{color:var(--accent);display:block;margin-bottom:6px;font-family:'Oswald';text-transform:uppercase;letter-spacing:2px}
+footer{padding:40px;text-align:center;color:var(--muted);border-top:2px solid var(--accent);margin-top:40px}
+.reveal{opacity:0;transform:translateX(-40px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateX(0)}
+@media(max-width:600px){.big-one{font-size:16rem;right:-20%}.hero-inner{padding-left:20px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="big-one">1</div>
+  <div class="hero-inner">
+    <div class="ribbon">Тольятти · Приморский бульвар, 61</div>
+    <h1>Барбершоп <span>№1</span></h1>
+    <p class="lead">Первый среди равных: качество, скорость, атмосфера. Не верьте на слово — приходите и убедитесь.</p>
+    <a class="btn" href="#booking">Записаться онлайн</a>
+  </div>
+</header>
+<div class="marquee"><div class="marquee-inner">МУЖСКАЯ СТРИЖКА · ФЕЙД · БОРОДА · КОМПЛЕКС · ОПЫТ · КАЧЕСТВО · МУЖСКАЯ СТРИЖКА · ФЕЙД · БОРОДА · КОМПЛЕКС · ОПЫТ · КАЧЕСТВО ·&nbsp;</div></div>
+<div class="wrap">
+<section id="price">
+  <div class="sec-head reveal"><div class="num">01</div><h2>Прайс</h2><div class="line"></div></div>
+  <div class="price-list reveal">
+    <div class="price-row"><span class="name">Мужская стрижка</span><span class="dots"></span><span class="sum">950 ₽</span></div>
+    <div class="price-row"><span class="name">Фейд <span class="hit">Хит</span></span><span class="dots"></span><span class="sum">1 150 ₽</span></div>
+    <div class="price-row"><span class="name">Борода</span><span class="dots"></span><span class="sum">750 ₽</span></div>
+    <div class="price-row"><span class="name">Комплекс: стрижка + борода</span><span class="dots"></span><span class="sum">1 550 ₽</span></div>
+  </div>
+</section>
+<section id="masters">
+  <div class="sec-head reveal"><div class="num">02</div><h2>Мастера</h2><div class="line"></div></div>
+  <div class="masters">
+    <div class="master reveal"><div class="photo">✂️</div><h3>Денис</h3><p>Топ-барбер, стаж 6 лет. Фейды и классика.</p></div>
+    <div class="master reveal"><div class="photo">💈</div><h3>Павел</h3><p>Барбер, стаж 5 лет. Бороды и современный стиль.</p></div>
+  </div>
+</section>
+<section id="booking-sec">
+  <div class="sec-head reveal"><div class="num">03</div><h2>Запись</h2><div class="line"></div></div>
+  <div id="booking" class="reveal">
+    <label>Ваше имя</label>
+    <input type="text" id="name" placeholder="Иван">
+    <label>Телефон</label>
+    <input type="tel" id="phone" placeholder="+7 (999) 000-00-00">
+    <label>Услуга</label>
+    <select id="service">
+      <option>Мужская стрижка — 950 ₽</option>
+      <option>Фейд — 1 150 ₽</option>
+      <option>Борода — 750 ₽</option>
+      <option>Комплекс — 1 550 ₽</option>
+    </select>
+    <label>Мастер</label>
+    <select id="master">
+      <option>Любой свободный</option>
+      <option>Денис</option>
+      <option>Павел</option>
+    </select>
+    <button class="btn" onclick="submitLead()">Записаться</button>
+  </div>
+</section>
+<section id="contacts">
+  <div class="sec-head reveal"><div class="num">04</div><h2>Контакты</h2><div class="line"></div></div>
+  <div class="info reveal">
+    <div><b>Адрес</b>Тольятти, Приморский бульвар, 61</div>
+    <div><b>Телефон</b>+7 987 444 63 05</div>
+    <div><b>Часы</b>Пн–Вс: 10:00 – 21:00</div>
+    <div><b>Мы здесь</b>2ГИС · VK · Telegram</div>
+  </div>
+</section>
+</div>
+<footer>© 2026 Барбершоп №1 · Тольятти · Первый среди равных</footer>
+<script>
+const observer = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+function submitLead() {
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const service = document.getElementById('service').value;
+  const master = document.getElementById('master').value;
+  if(!name || !phone) return alert('Заполните имя и телефон');
+  let leads = JSON.parse(localStorage.getItem('leads') || '[]');
+  leads.push({ id:Date.now(), name, phone, type:service+(master!=='Любой свободный'?' (мастер: '+master+')':''), status:'Новая', date:new Date().toLocaleString() });
+  localStorage.setItem('leads', JSON.stringify(leads));
+  alert('Спасибо, '+name+'! Перезвоним для подтверждения.');
+  document.getElementById('name').value=''; document.getElementById('phone').value='';
+}
+</script>
+</body>
+</html>
